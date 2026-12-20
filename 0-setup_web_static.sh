@@ -24,10 +24,24 @@ ln -s /data/web_static/releases/test/ /data/web_static/current
 
 chown -R ubuntu:ubuntu /data/
 
-NGINX_CONF="/etc/nginx/sites-available/default"
-if ! grep -q "location /hbnb_static" "$NGINX_CONF"; then
-    sed -i '/server_name _;/a \\n\tlocation /hbnb_static {\n\t\talias /data/web_static/current/;\n\t}' "$NGINX_CONF"
-fi
+cat << 'EOF' > /etc/nginx/sites-available/default
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    add_header X-Served-By $hostname;
+    root /var/www/html;
+    index index.html index.htm;
+
+    location /hbnb_static {
+        alias /data/web_static/current/;
+        index index.html index.htm;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+EOF
 
 service nginx restart
 exit 0
