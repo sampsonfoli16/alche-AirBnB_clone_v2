@@ -52,8 +52,8 @@ def do_deploy(archive_path):
         run("tar -xzf /tmp/{} -C {}".format(filename, release_dir))
         run("rm /tmp/{}".format(filename))
         run("if [ -d {0}web_static ]; then "
-            "mv {0}web_static/* {0} && rm -rf {0}web_static; fi"
-            .format(release_dir))
+            "mv {0}web_static/* {0} 2>/dev/null || true; "
+            "rm -rf {0}web_static; fi".format(release_dir))
         run("rm -rf /data/web_static/current")
         run("ln -s {} /data/web_static/current".format(release_dir))
         print("New version deployed!")
