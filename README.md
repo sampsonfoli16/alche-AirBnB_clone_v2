@@ -1,10 +1,25 @@
-# AirBnB Clone v2 - Deploy Static
+# AirBnB Clone v2
 
-This repository contains Bash and Fabric scripts for setting up web servers and deploying `web_static` archives.
+This project extends the AirBnB clone with MySQL database persistence (`DBStorage` via SQLAlchemy), an enhanced command interpreter (`console.py`), web static deployment scripts, and a Flask web application (`web_flask`).
 
-## Files
+## Authors
 
-- `0-setup_web_static.sh`: Configures Nginx and `/data/web_static/` directories on web servers.
-- `1-pack_web_static.py`: Fabric script that packages `web_static` into a `.tgz` archive in `versions/`.
-- `2-do_deploy_web_static.py`: Fabric script that distributes and deploys an archive to web servers.
-- `3-deploy_web_static.py`: Fabric script that performs full packing and deployment via `deploy()`.
+- Justin Majetich
+- Ezra Nobrega
+- Pirate13Thebes Gnagne
+- Grace Umwiza
+
+## Environment Variables
+
+- `HBNB_ENV`: `dev` or `test`
+- `HBNB_MYSQL_USER`: MySQL username
+- `HBNB_MYSQL_PWD`: MySQL password
+- `HBNB_MYSQL_HOST`: MySQL host (e.g. `localhost`)
+- `HBNB_MYSQL_DB`: MySQL database name
+- `HBNB_TYPE_STORAGE`: `file` (`FileStorage`) or `db` (`DBStorage`)
+
+## Running Tests
+
+```bash
+python3 -m unittest discover tests
+```
